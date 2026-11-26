@@ -1,0 +1,69 @@
+<section id="page-teacher" class="page page--active">
+  <!-- Индикатор загрузки страницы -->
+  <div id="teacherLoader" class="loading" style="display:none;">
+    <div class="spinner"></div>
+    <div>Загрузка страницы преподавателя...</div>
+  </div>
+
+  <!-- Ошибка загрузки -->
+  <div id="teacherError" style="display:none;"></div>
+
+  <!-- Карточка преподавателя -->
+  <div id="teacherCard" class="teacher-card" style="display:none;">
+    <h1 class="teacher-card__name" id="teacherName">Имя преподавателя</h1>
+    <div class="teacher-card__slug" id="teacherSlug">Публичная ссылка</div>
+    <a href="#" class="teacher-card__copy" id="teacherCopyLink">Скопировать ссылку</a>
+  </div>
+
+  <!-- Свободные слоты -->
+  <div id="slotsSection" class="slots-section" style="display:none;">
+    <h2 class="slots-section__title">Свободное время</h2>
+    <div id="emptySlots" class="empty-state" style="display:none;">
+      <div class="empty-state__title">Свободных слотов нет</div>
+      <p>Попробуйте выбрать другую дату.</p>
+    </div>
+    <div id="slotsList" class="slots-list"></div>
+  </div>
+
+  <!-- Форма бронирования (скрыта по умолчанию) -->
+  <div id="bookingFormWrap" style="display:none;">
+    <form id="bookingForm" class="booking-form">
+      <h2 class="booking-form__title">Запись на занятие</h2>
+
+      <div class="form-group" id="firstNameGroup">
+        <label class="form-group__label" for="firstName">Имя</label>
+        <input type="text" id="firstName" name="first_name" placeholder="Введите имя" />
+        <div class="form-group__error" id="firstNameError">Поле обязательно</div>
+      </div>
+
+      <div class="form-group" id="lastNameGroup">
+        <label class="form-group__label" for="lastName">Фамилия</label>
+        <input type="text" id="lastName" name="last_name" placeholder="Введите фамилию" />
+        <div class="form-group__error" id="lastNameError">Поле обязательно</div>
+      </div>
+
+      <div class="form-group" id="emailGroup">
+        <label class="form-group__label" for="email">Электронная почта</label>
+        <input type="email" id="email" name="email" placeholder="email@example.com" />
+        <div class="form-group__error" id="emailError">Введите корректный email</div>
+      </div>
+
+      <input type="hidden" id="slotIdInput" name="slot_id" />
+      <input type="hidden" id="slotStartInput" name="slot_start_at" />
+
+      <button type="submit" id="bookingSubmitBtn" class="booking-form__btn">Подтвердить запись</button>
+    </form>
+    <div class="form-links"><a href="#" id="cancelBookingLink">Отмена</a></div>
+  </div>
+
+  <!-- Блок подтверждения после успешной записи -->
+  <div id="confirmationWrap" style="display:none;">
+    <div class="confirmation">
+      <h2 class="confirmation__title">Запись оформлена</h2>
+      <p class="confirmation__subtitle" id="confirmationSubtitle"></p>
+      <div class="confirmation__detail" id="confirmationDetail"></div>
+      <div class="confirmation__cancel-link" id="confirmationCancelLink"></div>
+      <button type="button" id="confirmationCloseBtn" class="confirmation__btn">Закрыть</button>
+    </div>
+  </div>
+</section>

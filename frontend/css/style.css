@@ -1,0 +1,498 @@
+/* ========================================
+   Сброс и базовые настройки
+   ======================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #1a1a1a;
+}
+
+body {
+  background: #fafafa;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+input {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* ========================================
+   Шапка
+   ======================================== */
+.header {
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header__container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header__logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #111827;
+  text-decoration: none;
+}
+
+.header__logo:hover {
+  text-decoration: none;
+  color: #111827;
+}
+
+.header__nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.header__nav-link {
+  font-size: 0.95rem;
+  color: #4b5563;
+  text-decoration: none;
+}
+
+.header__nav-link:hover {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+/* ========================================
+/* ========================================
+   Карточка преподавателя
+   ======================================== */
+.teacher-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.teacher-card__name {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 0.5rem;
+}
+
+.teacher-card__slug {
+  font-size: 0.9rem;
+  color: #6b7280;
+  word-break: break-all;
+  margin-bottom: 1rem;
+}
+
+.teacher-card__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.teacher-card__copy:hover {
+  text-decoration: underline;
+}
+
+/* ========================================
+   Календарь / слоты
+   ======================================== */
+.slots-section {
+  margin-bottom: 2rem;
+}
+
+.slots-section__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 1rem;
+}
+
+.slots-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.slot-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.slot-card__time {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.slot-card__date {
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.slot-card__btn {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.6rem 1rem;
+  font-weight: 500;
+  align-self: flex-start;
+}
+
+.slot-card__btn:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.slot-card__btn:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   Форма бронирования
+   ======================================== */
+.booking-form {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  max-width: 420px;
+  margin-bottom: 2rem;
+}
+
+.booking-form__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 1rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group__label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 0.4rem;
+}
+
+.form-group__input {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.form-group__input:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.form-group__error {
+  color: #dc2626;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+  display: none;
+}
+
+.form-group--error .form-group__input {
+  border-color: #dc2626;
+}
+
+.form-group--error .form-group__error {
+  display: block;
+}
+
+.booking-form__btn {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.7rem 1.5rem;
+  font-weight: 500;
+  font-size: 1rem;
+  width: 100%;
+}
+
+.booking-form__btn:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.booking-form__btn:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.form-links {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+/* ========================================
+   Блок подтверждения записи
+   ======================================== */
+.confirmation {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  max-width: 420px;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.confirmation__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 0.5rem;
+}
+
+.confirmation__subtitle {
+  font-size: 1rem;
+  color: #6b7280;
+  margin-bottom: 1rem;
+}
+
+.confirmation__detail {
+  font-size: 0.95rem;
+  color: #374151;
+  margin-bottom: 0.5rem;
+}
+
+.confirmation__cancel-link {
+  word-break: break-all;
+  font-size: 0.9rem;
+  color: #6b7280;
+  background: #f3f4f6;
+  padding: 0.6rem;
+  border-radius: 0.5rem;
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+.confirmation__btn {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  font-weight: 500;
+  margin-top: 1rem;
+}
+
+.confirmation__btn:hover {
+  background: #1d4ed8;
+}
+
+/* ========================================
+   Страница отмены
+   ======================================== */
+.cancel-page {
+  max-width: 420px;
+}
+
+.cancel-page__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 1rem;
+}
+
+.cancel-page__note {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin-bottom: 1.5rem;
+}
+
+.cancel-page__btn {
+  background: #dc2626;
+  color: #ffffff;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.7rem 1.5rem;
+  font-weight: 500;
+  font-size: 1rem;
+  width: 100%;
+}
+
+.cancel-page__btn:hover:not(:disabled) {
+  background: #b91c1c;
+}
+
+.cancel-page__btn:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.cancel-page__back {
+  display: inline-block;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+/* ========================================
+   Адаптация под мобильные устройства
+   ======================================== */
+@media (max-width: 640px) {
+  .main {
+    padding: 1rem 1rem;
+  }
+
+  .header__container {
+    padding: 0.75rem 1rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .header__nav {
+    justify-content: flex-end;
+    gap: 1rem;
+  }
+
+  .slots-list {
+    grid-template-columns: 1fr;
+  }
+
+  .teacher-card__name {
+    font-size: 1.5rem;
+  }
+
+  .booking-form,
+  .confirmation,
+  .cancel-page {
+    max-width: 100%;
+  }
+}
+
+/* ========================================
+   Пустые состояния
+   ======================================== */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #6b7280;
+}
+
+.empty-state__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 0.5rem;
+}
+
+/* ========================================
+   Состояние загрузки
+   ======================================== */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+  gap: 1rem;
+  color: #6b7280;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e5e7eb;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========================================
+   Сообщение об ошибке
+   ======================================== */
+.error-message {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.error-message__code {
+  display: block;
+  font-size: 0.85rem;
+  font-family: monospace;
+  margin-top: 0.25rem;
+  color: #dc2626;
+}
+
+   Основная область
+   ======================================== */
+.main {
+  flex: 1;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  width: 100%;
+}
+
+.page {
+  display: none;
+}
+
+.page--active {
+  display: block;
+}
+

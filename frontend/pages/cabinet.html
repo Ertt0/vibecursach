@@ -1,0 +1,42 @@
+<section id="page-cabinet" class="page page--active">
+  <div id="cabinetLoader" class="loading" style="display:none;">
+    <div class="spinner"></div>
+    <div>Загрузка кабинета...</div>
+  </div>
+
+  <div id="cabinetError" style="display:none;"></div>
+
+  <div id="cabinetContent" style="display:none;">
+    <h1 class="cabinet__title">Кабинет преподавателя</h1>
+
+    <div class="cabinet__profile">
+      <h2 class="cabinet__profile-name" id="cabinetName">Имя преподавателя</h2>
+      <p class="cabinet__profile-email" id="cabinetEmail"></p>
+    </div>
+
+    <div class="cabinet__public-link">
+      <h3 class="cabinet__public-title">Публичная ссылка для записи</h3>
+      <div class="cabinet__public-input-wrap">
+        <input type="text" id="cabinetPublicLink" readonly class="cabinet__public-input" />
+        <button type="button" id="cabinetCopyBtn" class="cabinet__copy-btn">Скопировать</button>
+      </div>
+      <p class="cabinet__public-hint">
+        По этой ссылке ученики могут записываться на занятия. Ссылка не даёт прав управления расписанием.
+      </p>
+    </div>
+
+    <div class="cabinet__nav">
+      <h3 class="cabinet__nav-title">Разделы кабинета</h3>
+      <nav class="cabinet__nav-list">
+        <a href="#/schedule" class="cabinet__nav-link">Расписание</a>
+        <a href="#/bookings" class="cabinet__nav-link">Занятия</a>
+        <a href="#/statistics" class="cabinet__nav-link">Статистика</a>
+      </nav>
+      <p class="cabinet__nav-hint">
+        Разделы расписания, занятий и статистики скоро будут доступны.
+      </p>
+    </div>
+
+    <button type="button" id="cabinetLogoutBtn" class="cabinet__logout-btn">Выйти</button>
+  </div>
+</section>

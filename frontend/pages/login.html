@@ -1,0 +1,38 @@
+<section id="page-login" class="page page--active">
+  <div id="loginLoader" class="loading" style="display:none;">
+    <div class="spinner"></div>
+    <div>Вход...</div>
+  </div>
+
+  <div id="loginError" style="display:none;"></div>
+
+  <form id="loginForm" class="booking-form">
+    <h2 class="booking-form__title">Вход в кабинет преподавателя</h2>
+
+    <div class="form-group" id="emailGroup">
+      <label class="form-group__label" for="loginEmail">Электронная почта</label>
+      <input type="email" id="loginEmail" name="email" placeholder="email@example.com" />
+      <div class="form-group__error" id="loginEmailError">Введите корректный email</div>
+    </div>
+
+    <div class="form-group" id="passwordGroup">
+      <label class="form-group__label" for="loginPassword">Пароль</label>
+      <input type="password" id="loginPassword" name="password" placeholder="Введите пароль" />
+      <div class="form-group__error" id="loginPasswordError">Введите пароль</div>
+    </div>
+
+    <button type="submit" id="loginSubmitBtn" class="booking-form__btn">Войти</button>
+  </form>
+
+  <div class="form-links">
+    <p>Нет аккаунта? <a href="#/register" id="toRegisterLink">Регистрация</a></p>
+  </div>
+
+  <div id="loginResult" style="display:none; margin-top: 1.5rem;">
+    <div class="confirmation">
+      <h2 class="confirmation__title" id="loginResultTitle">Вход выполнен</h2>
+      <p class="confirmation__subtitle" id="loginResultMessage">Вы успешно вошли в кабинет преподавателя.</p>
+      <button type="button" id="loginResultClose" class="confirmation__btn">Закрыть</button>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+<section id="page-cancel" class="page page--active">
+  <div id="cancelLoader" class="loading" style="display:none;">
+    <div class="spinner"></div>
+    <div>Обработка отмены...</div>
+  </div>
+
+  <div id="cancelError" style="display:none;"></div>
+
+  <div class="cancel-page">
+    <h1 class="cancel-page__title">Отмена записи</h1>
+    <p class="cancel-page__note">
+      Подтвердите отмену занятия. По нажатию кнопки будет отправлен запрос на отмену записи
+      по вашей персональной ссылке.
+    </p>
+    <button type="button" id="cancelConfirmBtn" class="cancel-page__btn">
+      Да, отменить занятие
+    </button>
+    <a href="#/" class="cancel-page__back">Вернуться на главную</a>
+  </div>
+
+  <div id="cancelResult" style="display:none; margin-top: 1.5rem;">
+    <div class="confirmation">
+      <h2 class="confirmation__title" id="cancelResultTitle"></h2>
+      <p class="confirmation__subtitle" id="cancelResultMessage"></p>
+      <button type="button" id="cancelResultClose" class="confirmation__btn">Закрыть</button>
+    </div>
+  </div>
+</section>
