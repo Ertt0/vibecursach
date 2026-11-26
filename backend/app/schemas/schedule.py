@@ -1,6 +1,6 @@
 import re
 from datetime import date, time
-from typing import Annotated, Literal, Self
+from typing import Annotated, Literal
 
 from fastapi import Query
 from pydantic import (
@@ -11,6 +11,7 @@ from pydantic import (
     field_serializer,
     model_validator,
 )
+from typing_extensions import Self
 
 from app.schemas.public import PublicSlot
 
