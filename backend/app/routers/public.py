@@ -1,27 +1,18 @@
-import re
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Query
-from pydantic import BeforeValidator
-from sqlalchemy import Date, cast, func, select
+from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy import select
 
 from app.auth.dependencies import DatabaseSession
 from app.models import Slot, Teacher
 from app.schemas.public import PublicSlot, PublicTeacherProfile
+from app.schemas.schedule import DateQuery
+from app.services.schedule import slots_in_period, validate_query_period
 
 
 router = APIRouter(prefix="/api/public/teachers", tags=["public"])
 BOOKING_LEAD_TIME = timedelta(hours=24)
-
-
-def require_iso_date(value: str) -> str:
-    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
-        raise ValueError("Use YYYY-MM-DD")
-    return value
-
-
-DateQuery = Annotated[date, BeforeValidator(require_iso_date), Query()]
 
 
 def get_public_teacher(slug: str, session: DatabaseSession) -> Teacher:
@@ -51,25 +42,12 @@ def get_slots(
     session: DatabaseSession,
     now: Annotated[datetime, Depends(get_utc_now)],
 ) -> list[Slot]:
-    if date_from > date_to:
-        raise HTTPException(
-            status_code=422,
-            detail=[{
-                "loc": ["query", "date_to"],
-                "msg": "date_to must be on or after date_from",
-                "type": "value_error",
-            }],
-        )
+    validate_query_period(date_from, date_to)
 
-    local_start_date = cast(func.timezone(teacher.timezone, Slot.starts_at), Date)
     slots = session.scalars(
-        select(Slot)
-        .where(
-            Slot.teacher_id == teacher.id,
+        slots_in_period(teacher, date_from, date_to).where(
             Slot.status == "open",
             Slot.starts_at >= now + BOOKING_LEAD_TIME,
-            local_start_date.between(date_from, date_to),
         )
-        .order_by(Slot.starts_at, Slot.id)
     )
     return list(slots)

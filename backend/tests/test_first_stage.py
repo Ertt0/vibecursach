@@ -1,6 +1,9 @@
 import os
-from datetime import datetime, timedelta, timezone
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, time, timedelta, timezone
+from threading import Barrier
 from uuid import uuid4
+from zoneinfo import ZoneInfo
 
 import pytest
 from fastapi.testclient import TestClient
@@ -11,8 +14,9 @@ from sqlalchemy.orm import Session
 from app.auth.security import PASSWORD_HASH
 from app.database import get_engine
 from app.main import app
-from app.models import Slot, Teacher
+from app.models import Slot, Teacher, WeeklyRule
 from app.routers.public import get_utc_now
+from app.services.schedule import candidate_intervals
 
 
 @pytest.fixture
@@ -37,6 +41,7 @@ def registration(client):
     yield data
     with Session(get_engine()) as session:
         teacher_id = select(Teacher.id).where(Teacher.email == data["email"]).scalar_subquery()
+        session.execute(delete(WeeklyRule).where(WeeklyRule.teacher_id == teacher_id))
         session.execute(delete(Slot).where(Slot.teacher_id == teacher_id))
         session.execute(delete(Teacher).where(Teacher.email == data["email"]))
         session.commit()
@@ -204,3 +209,155 @@ def test_public_slots_invalid_dates(client, registration, params):
     assert created.status_code == 201, created.text
     path = f"/api/public/teachers/{registration['public_slug']}/slots"
     assert client.get(path, params=params).status_code == 422
+
+
+def register_and_login(client, data):
+    registration = client.post("/api/auth/register", json=data)
+    assert registration.status_code == 201, registration.text
+    login = client.post(
+        "/api/auth/login",
+        json={"email": data["email"], "password": data["password"]},
+    )
+    assert login.status_code == 200, login.text
+    return {"Authorization": f"Bearer {login.json()['access_token']}"}
+
+
+@pytest.mark.parametrize(
+    ("method", "path", "options"),
+    [
+        ("GET", "/api/teacher/schedule/rules", {}),
+        ("POST", "/api/teacher/schedule/rules", {"json": {"rules": []}}),
+        ("POST", "/api/teacher/slots/generate", {"json": {"date_from": "2026-12-07", "date_to": "2026-12-07"}}),
+        ("GET", "/api/teacher/slots", {"params": {"date_from": "2026-12-07", "date_to": "2026-12-07"}}),
+        ("PATCH", "/api/teacher/slots/1/block", {}),
+    ],
+)
+def test_schedule_requires_authentication(client, method, path, options):
+    assert client.request(method, path, **options).status_code == 401
+
+
+def test_teacher_schedule_public_block_and_isolation(client, registration, monkeypatch):
+    headers = register_and_login(client, registration)
+    other_data = {
+        **registration,
+        "email": "other-" + registration["email"],
+        "public_slug": "other-" + registration["public_slug"],
+    }
+    other_headers = register_and_login(client, other_data)
+    monkeypatch.setitem(
+        app.dependency_overrides,
+        get_utc_now,
+        lambda: datetime(2026, 12, 1, 0, tzinfo=timezone.utc),
+    )
+    rules_path = "/api/teacher/schedule/rules"
+    public_path = f"/api/public/teachers/{registration['public_slug']}/slots"
+    period = {"date_from": "2026-12-07", "date_to": "2026-12-08"}
+    initial = {
+        "rules": [{"weekday": 0, "start_time": "10:00", "end_time": "11:40", "duration_minutes": 45}]
+    }
+    try:
+        assert client.get(rules_path, headers=headers).json() == {"rules": []}
+        assert client.post(rules_path, headers=headers, json=initial).json() == initial
+        assert client.get(rules_path, headers=headers).json() == initial
+        assert client.get(rules_path, headers=other_headers).json() == {"rules": []}
+
+        for changes in (
+            {"weekday": 7},
+            {"weekday": -1},
+            {"weekday": True},
+            {"start_time": "25:00"},
+            {"end_time": "10:00"},
+            {"duration_minutes": 0},
+        ):
+            invalid = {"rules": [initial["rules"][0], initial["rules"][0] | changes]}
+            assert client.post(rules_path, headers=headers, json=invalid).status_code == 422
+        assert client.get(rules_path, headers=headers).json() == initial
+
+        generate_path = "/api/teacher/slots/generate"
+        assert client.post(generate_path, headers=headers, json=period).json() == {"created_count": 2}
+        assert client.post(generate_path, headers=headers, json=period).json() == {"created_count": 0}
+        assert client.post(generate_path, headers=other_headers, json=period).json() == {"created_count": 0}
+
+        slots_path = "/api/teacher/slots"
+        slots = client.get(slots_path, headers=headers, params=period).json()
+        assert len(slots) == 2
+        assert all(slot["status"] == "open" and slot["is_booked"] is False for slot in slots)
+        assert datetime.fromisoformat(slots[0]["starts_at"]) == datetime(
+            2026, 12, 7, 7, tzinfo=timezone.utc
+        )
+        assert datetime.fromisoformat(slots[1]["ends_at"]) == datetime(
+            2026, 12, 7, 8, 30, tzinfo=timezone.utc
+        )
+        assert client.get(slots_path, headers=other_headers, params=period).json() == []
+        assert [slot["id"] for slot in client.get(public_path, params=period).json()] == [
+            slot["id"] for slot in slots
+        ]
+
+        block_path = f"{slots_path}/{slots[0]['id']}/block"
+        assert client.patch(block_path, headers=other_headers).status_code == 404
+        assert client.patch(block_path, headers=headers).json() == (slots[0] | {"status": "blocked"})
+        assert client.post(generate_path, headers=headers, json=period).json() == {"created_count": 0}
+        assert client.get(slots_path, headers=headers, params=period).json()[0]["status"] == "blocked"
+        assert [slot["id"] for slot in client.get(public_path, params=period).json()] == [slots[1]["id"]]
+
+        replacement = {
+            "rules": [{"weekday": 1, "start_time": "15:00", "end_time": "16:00", "duration_minutes": 60}]
+        }
+        assert client.post(rules_path, headers=headers, json=replacement).json() == replacement
+        assert client.get(rules_path, headers=headers).json() == replacement
+        assert client.post(generate_path, headers=headers, json=period).json() == {"created_count": 1}
+        assert client.post(rules_path, headers=headers, json={"rules": []}).json() == {"rules": []}
+        assert client.get(rules_path, headers=headers).json() == {"rules": []}
+        assert client.post(generate_path, headers=headers, json=period).json() == {"created_count": 0}
+        assert {slot["id"] for slot in slots} <= {
+            slot["id"] for slot in client.get(slots_path, headers=headers, params=period).json()
+        }
+    finally:
+        with Session(get_engine()) as session, session.begin():
+            session.execute(delete(Teacher).where(Teacher.email == other_data["email"]))
+
+
+def test_simultaneous_generation_does_not_duplicate_slots(client, registration):
+    headers = register_and_login(client, registration)
+    rule = {"weekday": 6, "start_time": "10:00", "end_time": "11:00", "duration_minutes": 30}
+    saved = client.post("/api/teacher/schedule/rules", headers=headers, json={"rules": [rule]})
+    assert saved.status_code == 200, saved.text
+    period = {"date_from": "2026-12-06", "date_to": "2026-12-06"}
+    start = Barrier(2, timeout=10)
+
+    def generate_once():
+        start.wait()
+        response = client.post("/api/teacher/slots/generate", headers=headers, json=period)
+        assert response.status_code == 200, response.text
+        return response.json()["created_count"]
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        first, second = pool.submit(generate_once), pool.submit(generate_once)
+        assert sorted((first.result(), second.result())) == [0, 2]
+
+    listed = client.get("/api/teacher/slots", headers=headers, params=period)
+    assert listed.status_code == 200, listed.text
+    assert len(listed.json()) == 2
+
+
+@pytest.mark.parametrize(
+    ("day", "start_hour", "end_hour", "timezone_name"),
+    [
+        (date(2026, 3, 8), 1, 4, "America/New_York"),
+        (date(2026, 11, 1), 0, 3, "America/New_York"),
+        (date.max, 10, 11, "Europe/Moscow"),
+    ],
+)
+def test_generation_handles_dst_and_max_date(day, start_hour, end_hour, timezone_name):
+    rule = WeeklyRule(
+        weekday=day.weekday(),
+        start_time=time(start_hour),
+        end_time=time(end_hour),
+        duration_minutes=60,
+    )
+    assert list(candidate_intervals([rule], ZoneInfo(timezone_name), day, day)) == [
+        (
+            datetime.combine(day, time(7), tzinfo=timezone.utc),
+            datetime.combine(day, time(8), tzinfo=timezone.utc),
+        )
+    ]
