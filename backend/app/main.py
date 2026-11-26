@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.config import CorsSettings
-from app.routers import auth, teacher
+from app.routers import auth, public, teacher
 
 
 app = FastAPI(title="Tutor Booking")
@@ -16,6 +16,7 @@ app.add_middleware(
     allow_headers=["Authorization", "Content-Type"],
 )
 app.include_router(auth.router)
+app.include_router(public.router)
 app.include_router(teacher.router)
 
 
