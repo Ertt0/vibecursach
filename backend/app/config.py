@@ -14,6 +14,12 @@ class Settings(DatabaseSettings):
     secret_key: SecretStr = Field(min_length=1)
 
 
+class CorsSettings(BaseSettings):
+    model_config = DatabaseSettings.model_config
+
+    cors_origins: list[str] = Field(default_factory=list)
+
+
 @lru_cache
 def get_settings() -> Settings:
     return Settings()
