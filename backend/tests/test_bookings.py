@@ -66,6 +66,8 @@ def test_booking_boundary_public_visibility_and_teacher_isolation(client, regist
     response = client.post(BOOKINGS, json=body(slot_id))
     assert response.status_code == 201, response.text
     booking = response.json()
+    cancel_token = booking.pop("cancel_token")
+    assert cancel_token
     assert booking == {
         "id": booking["id"], "slot_id": slot_id, "status": "booked",
         "starts_at": booking["starts_at"], "ends_at": booking["ends_at"],
@@ -142,10 +144,9 @@ def concurrent_requests(monkeypatch):
         barrier.wait()
         lock(session, teacher_id)
 
-    monkeypatch.setattr(booking_service, "lock_schedule", meet_before_lock)
-
     def run(first, second):
-        with ThreadPoolExecutor(max_workers=2) as pool:
+        with monkeypatch.context() as patch, ThreadPoolExecutor(max_workers=2) as pool:
+            patch.setattr(booking_service, "lock_schedule", meet_before_lock)
             first_result = pool.submit(first)
             second_result = pool.submit(second)
             results = (first_result.result(), second_result.result())

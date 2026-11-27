@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Literal
 
 from pydantic import BaseModel, EmailStr, Field
 
@@ -19,6 +20,19 @@ class PublicBooking(BaseModel):
     status: BookingStatus
     starts_at: datetime
     ends_at: datetime
+
+
+class CreatedBooking(PublicBooking):
+    cancel_token: str = Field(repr=False)
+
+
+class CancellationRequest(BaseModel):
+    token: str = Field(min_length=1, max_length=256, repr=False)
+
+
+class CancelledBooking(BaseModel):
+    id: int
+    status: Literal["cancelled"]
 
 
 class TeacherBooking(PublicBooking):

@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Literal
 
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, String, func, text
+from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, String, UniqueConstraint, func, text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database import Base
@@ -17,6 +17,7 @@ class Booking(Base):
             "status IN ('booked', 'cancelled', 'attended', 'no_show')",
             name="ck_bookings_status",
         ),
+        UniqueConstraint("cancel_token_hash", name="uq_bookings_cancel_token_hash"),
         Index("ix_bookings_slot_id", "slot_id"),
         Index(
             "uq_bookings_active_slot", "slot_id", unique=True,
@@ -36,3 +37,5 @@ class Booking(Base):
     normalized_email: Mapped[str] = mapped_column(String(254))
     status: Mapped[BookingStatus] = mapped_column(String(9), server_default="booked")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    cancel_token_hash: Mapped[str | None] = mapped_column(String(64))
+    cancelled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

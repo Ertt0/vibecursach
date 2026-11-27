@@ -7,10 +7,10 @@ from sqlalchemy import select
 
 from app.auth.dependencies import DatabaseSession
 from app.models import Slot, Teacher
-from app.schemas.booking import BookingRequest, PublicBooking
+from app.schemas.booking import BookingRequest, CancellationRequest, CancelledBooking, CreatedBooking
 from app.schemas.public import PublicSlot, PublicTeacherProfile
 from app.schemas.schedule import DateQuery
-from app.services.booking import BOOKING_LEAD_TIME, active_booking_for_slot, create_booking
+from app.services.booking import BOOKING_LEAD_TIME, active_booking_for_slot, cancel_booking, create_booking
 from app.services.schedule import slots_in_period, validate_query_period
 
 
@@ -60,10 +60,19 @@ def get_slots(
     return list(slots)
 
 
-@router.post("/bookings", response_model=PublicBooking, status_code=201)
+@router.post("/bookings", response_model=CreatedBooking, status_code=201)
 def book_slot(
     body: BookingRequest,
     session: DatabaseSession,
     clock: Annotated[Callable[[], datetime], Depends(get_booking_clock)],
-) -> PublicBooking:
+) -> CreatedBooking:
     return create_booking(session, body, clock)
+
+
+@router.post("/bookings/cancel", response_model=CancelledBooking)
+def cancel_student_booking(
+    body: CancellationRequest,
+    session: DatabaseSession,
+    clock: Annotated[Callable[[], datetime], Depends(get_booking_clock)],
+) -> CancelledBooking:
+    return cancel_booking(session, body.token, clock)
