@@ -5,6 +5,7 @@ psycopg[binary]
 alembic
 pydantic
 pydantic-settings
+typing-extensions>=4.0.0
 email-validator
 tzdata
 python-jose[cryptography]
