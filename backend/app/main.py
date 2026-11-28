@@ -12,7 +12,7 @@ app = FastAPI(title="Tutor Booking")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=CorsSettings().cors_origins,
-    allow_methods=["GET", "POST"],
+    allow_methods=["GET", "POST", "PATCH"],
     allow_headers=["Authorization", "Content-Type"],
 )
 app.include_router(auth.router)
