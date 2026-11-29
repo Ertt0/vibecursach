@@ -1,0 +1,110 @@
+<section id="page-schedule" class="page page--active">
+  <div id="scheduleLoader" class="loading" style="display:none;">
+    <div class="spinner"></div>
+    <div>Загрузка расписания...</div>
+  </div>
+
+  <div id="scheduleError" style="display:none;"></div>
+
+  <div id="scheduleContent" style="display:none;">
+    <h1 class="schedule__title">Управление расписанием</h1>
+
+    <div class="schedule__section">
+      <h2 class="schedule__section-title">Недельный шаблон</h2>
+      <p class="schedule__section-hint">
+        Настройте рабочие дни и время. Сохранённое расписание применяется к новым генерациям слотов.
+      </p>
+
+      <form id="scheduleRulesForm" class="schedule__form">
+        <div class="schedule__weekdays">
+          <label class="schedule__weekday-label">Дни недели:</label>
+          <div class="schedule__weekday-group" id="scheduleWeekdays">
+            <label class="schedule__weekday-item">
+              <input type="checkbox" name="weekday" value="0" /> Пн
+            </label>
+            <label class="schedule__weekday-item">
+              <input type="checkbox" name="weekday" value="1" /> Вт
+            </label>
+            <label class="schedule__weekday-item">
+              <input type="checkbox" name="weekday" value="2" /> Ср
+            </label>
+            <label class="schedule__weekday-item">
+              <input type="checkbox" name="weekday" value="3" /> Чт
+            </label>
+            <label class="schedule__weekday-item">
+              <input type="checkbox" name="weekday" value="4" /> Пт
+            </label>
+            <label class="schedule__weekday-item">
+              <input type="checkbox" name="weekday" value="5" /> Сб
+            </label>
+            <label class="schedule__weekday-item">
+              <input type="checkbox" name="weekday" value="6" /> Вс
+            </label>
+          </div>
+        </div>
+
+        <div class="schedule__form-group">
+          <label class="schedule__form-label" for="scheduleStartTime">Время начала</label>
+          <input type="time" id="scheduleStartTime" name="start_time" required />
+        </div>
+
+        <div class="schedule__form-group">
+          <label class="schedule__form-label" for="scheduleEndTime">Время окончания</label>
+          <input type="time" id="scheduleEndTime" name="end_time" required />
+        </div>
+
+        <div class="schedule__form-group">
+          <label class="schedule__form-label" for="scheduleDuration">Продолжительность занятия (мин.)</label>
+          <input type="number" id="scheduleDuration" name="duration_minutes" min="1" required value="60" />
+        </div>
+
+        <button type="submit" id="scheduleSaveBtn" class="schedule__save-btn">Сохранить расписание</button>
+      </form>
+
+      <div id="scheduleRulesResult" style="display:none; margin-top: 1rem;">
+        <div class="schedule__result">
+          <h3 class="schedule__result-title">Правила сохранены</h3>
+          <p class="schedule__result-message" id="scheduleRulesMessage"></p>
+          <button type="button" id="scheduleRulesClose" class="schedule__result-btn">Закрыть</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="schedule__section">
+      <h2 class="schedule__section-title">Генерация слотов</h2>
+      <p class="schedule__section-hint">
+        Создайте временные слоты на выбранный период на основе настроенного шаблона.
+      </p>
+
+      <form id="scheduleGenerateForm" class="schedule__form">
+        <div class="schedule__form-group">
+          <label class="schedule__form-label" for="scheduleDateFrom">Дата начала</label>
+          <input type="date" id="scheduleDateFrom" name="date_from" required />
+        </div>
+
+        <div class="schedule__form-group">
+          <label class="schedule__form-label" for="scheduleDateTo">Дата окончания</label>
+          <input type="date" id="scheduleDateTo" name="date_to" required />
+        </div>
+
+        <button type="submit" id="scheduleGenerateBtn" class="schedule__generate-btn">Сгенерировать слоты</button>
+      </form>
+
+      <div id="scheduleGenerateResult" style="display:none; margin-top: 1rem;">
+        <div class="schedule__result">
+          <h3 class="schedule__result-title">Слоты созданы</h3>
+          <p class="schedule__result-message" id="scheduleGenerateMessage"></p>
+          <button type="button" id="scheduleGenerateClose" class="schedule__result-btn">Закрыть</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="schedule__section">
+      <h2 class="schedule__section-title">Свободные слоты</h2>
+      <div id="scheduleSlotsEmpty" class="schedule__empty" style="display:none;">
+        <p>Нет слотов для отображения. Настройте расписание и сгенерируйте слоты.</p>
+      </div>
+      <div id="scheduleSlotsList" class="schedule__slots-list"></div>
+    </div>
+  </div>
+</section>

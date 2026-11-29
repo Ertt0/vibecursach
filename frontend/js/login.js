@@ -51,6 +51,11 @@ function initEventListeners() {
       els.resultTitle.textContent = 'Вход выполнен';
       els.resultMessage.textContent = 'Вы успешно вошли в кабинет преподавателя.';
       app.hideError();
+
+      // Перенаправление в кабинет преподавателя
+      setTimeout(() => {
+        window.location.hash = '/cabinet';
+      }, 1500);
     } catch (err) {
       if (err && err.code) {
         app.showError(err.message, err.code);

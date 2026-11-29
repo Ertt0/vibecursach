@@ -171,13 +171,13 @@ function renderSlots(slots) {
   }
   els.emptySlots.style.display = 'none';
   slots.forEach((slot) => {
-    const { date, time } = formatSlotDateTime(slot.start_at);
+    const { date, time } = formatSlotDateTime(slot.starts_at);
     const card = document.createElement('article');
     card.className = 'slot-card';
     card.innerHTML =
       '<div class="slot-card__time">' + time + '</div>' +
       '<div class="slot-card__date">' + date + '</div>' +
-      '<button type="button" class="slot-card__btn" data-slot-id="' + slot.id + '" data-slot-start="' + slot.start_at + '">' +
+      '<button type="button" class="slot-card__btn" data-slot-id="' + slot.id + '" data-slot-start="' + slot.starts_at + '">' +
       'Записаться</button>';
     els.slotsList.appendChild(card);
   });
@@ -203,12 +203,18 @@ export const teacher = {
     try {
       const [teacherData, slotsData] = await Promise.all([
         api.getTeacher(slug),
-        api.getSlots(slug),
+        api.getSlots(
+  slug,
+  new Date().toISOString().slice(0, 10),
+  new Date(Date.now() + 14 * 24 * 60 * 60 * 1000)
+    .toISOString()
+    .slice(0, 10)
+),
       ]);
       initElements();
       initEventListeners();
       renderTeacherCard(teacherData);
-      renderSlots(slotsData.slots || []);
+      renderSlots(Array.isArray(slotsData) ? slotsData : slotsData.slots || []);
       [els.card, els.slotsSection].forEach((el) => { if (el) el.style.display = 'block'; });
     } catch (err) {
       if (err && err.code) {

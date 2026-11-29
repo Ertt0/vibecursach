@@ -94,6 +94,24 @@ async function renderPage(path) {
     return;
   }
 
+  if (path === '/schedule') {
+    state.currentPage = 'schedule';
+    const ok = await loadPageHTML('schedule');
+    if (!ok) return;
+    document.getElementById('page-schedule').classList.add('page--active');
+    pages.schedule.render();
+    return;
+  }
+
+  if (path === '/bookings') {
+    state.currentPage = 'bookings';
+    const ok = await loadPageHTML('bookings');
+    if (!ok) return;
+    document.getElementById('page-bookings').classList.add('page--active');
+    pages.bookings.render();
+    return;
+  }
+
   // Заглушка для неизвестного маршрута
   appEl.innerHTML = `
     <div class="empty-state">
@@ -201,6 +219,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   await import('./login.js');
   await import('./register.js');
   await import('./cabinet.js');
+  await import('./schedule.js');
+  await import('./bookings.js');
 
   initRouter();
 });

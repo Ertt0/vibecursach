@@ -7,36 +7,71 @@
   <div id="cabinetError" style="display:none;"></div>
 
   <div id="cabinetContent" style="display:none;">
-    <h1 class="cabinet__title">Кабинет преподавателя</h1>
-
-    <div class="cabinet__profile">
-      <h2 class="cabinet__profile-name" id="cabinetName">Имя преподавателя</h2>
-      <p class="cabinet__profile-email" id="cabinetEmail"></p>
+    <!-- Приветственная область -->
+    <div class="cabinet__welcome">
+      <h2 class="cabinet__welcome-title">Добро пожаловать!</h2>
+      <h1 class="cabinet__welcome-name" id="cabinetName"></h1>
     </div>
 
-    <div class="cabinet__public-link">
-      <h3 class="cabinet__public-title">Публичная ссылка для записи</h3>
-      <div class="cabinet__public-input-wrap">
-        <input type="text" id="cabinetPublicLink" readonly class="cabinet__public-input" />
-        <button type="button" id="cabinetCopyBtn" class="cabinet__copy-btn">Скопировать</button>
+    <!-- Карточка профиля -->
+    <div class="cabinet__card cabinet__profile-card">
+      <div class="cabinet__card-header">
+        <h3 class="cabinet__card-title">Профиль преподавателя</h3>
       </div>
-      <p class="cabinet__public-hint">
-        По этой ссылке ученики могут записываться на занятия. Ссылка не даёт прав управления расписанием.
-      </p>
+      <div class="cabinet__card-body">
+        <div class="cabinet__profile-field">
+          <span class="cabinet__profile-label">Имя и фамилия:</span>
+          <span class="cabinet__profile-value" id="cabinetProfileName"></span>
+        </div>
+        <div class="cabinet__profile-field">
+          <span class="cabinet__profile-label">Электронная почта:</span>
+          <span class="cabinet__profile-value" id="cabinetEmail"></span>
+        </div>
+      </div>
     </div>
 
-    <div class="cabinet__nav">
-      <h3 class="cabinet__nav-title">Разделы кабинета</h3>
-      <nav class="cabinet__nav-list">
-        <a href="#/schedule" class="cabinet__nav-link">Расписание</a>
-        <a href="#/bookings" class="cabinet__nav-link">Занятия</a>
-        <a href="#/statistics" class="cabinet__nav-link">Статистика</a>
-      </nav>
-      <p class="cabinet__nav-hint">
-        Разделы расписания, занятий и статистики скоро будут доступны.
-      </p>
+    <!-- Карточка публичной ссылки -->
+    <div class="cabinet__card cabinet__public-link-card">
+      <div class="cabinet__card-header">
+        <h3 class="cabinet__card-title">Публичная ссылка для записи</h3>
+      </div>
+      <div class="cabinet__card-body">
+        <div class="cabinet__public-input-wrap">
+          <input type="text" id="cabinetPublicLink" readonly class="cabinet__public-input" />
+          <button type="button" id="cabinetCopyBtn" class="cabinet__copy-btn">Копировать ссылку</button>
+        </div>
+        <p class="cabinet__public-hint">
+          По этой ссылке ученики могут записываться на занятия. Ссылка не даёт прав управления расписанием.
+        </p>
+      </div>
     </div>
 
+    <!-- Карточки разделов -->
+    <div class="cabinet__sections">
+      <div class="cabinet__section-card">
+        <div class="cabinet__section-content">
+          <h4 class="cabinet__section-title">Расписание</h4>
+          <p class="cabinet__section-desc">Управление недельным шаблоном и слотами</p>
+        </div>
+        <a href="#/schedule" class="cabinet__section-link">Перейти</a>
+      </div>
+      <div class="cabinet__section-card">
+        <div class="cabinet__section-content">
+          <h4 class="cabinet__section-title">Занятия</h4>
+          <p class="cabinet__section-desc">Список записей и управление статусами</p>
+        </div>
+        <a href="#/bookings" class="cabinet__section-link">Перейти</a>
+      </div>
+      <div class="cabinet__section-card">
+        <div class="cabinet__section-content">
+          <h4 class="cabinet__section-title">Статистика</h4>
+          <p class="cabinet__section-desc">Посещаемость учеников и показатели</p>
+        </div>
+        <a href="#/statistics" class="cabinet__section-link">Перейти</a>
+      </div>
+    </div>
+
+    <!-- Кнопка выхода -->
     <button type="button" id="cabinetLogoutBtn" class="cabinet__logout-btn">Выйти</button>
   </div>
 </section>

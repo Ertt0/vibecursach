@@ -9,6 +9,9 @@ export const MOCK_MODE = true;
 // Базовый адрес API. Все адреса начинаются с /api.
 export const API_BASE = '';
 
+// Единый настраиваемый адрес бэкенда.
+export const API_BASE_URL = 'http://127.0.0.1:8000';
+
 const TOKEN_STORAGE_KEY = 'teacher_jwt_token';
 
 // ========================================
@@ -55,7 +58,16 @@ class ApiError extends Error {
   }
 }
 
-// Выполняет запрос к API. В mock-режиме возвращает демонстрационные данные.
+// Пути, которые остаются в демо-режиме (публичная часть ученика).
+// Все остальные запросы (авторизация, профиль, расписание) идут на реальный бэкенд.
+const MOCKED_PUBLIC_PATHS = [];
+
+function isMockedPath(url) {
+  return MOCKED_PUBLIC_PATHS.some((prefix) => url.startsWith(prefix));
+}
+
+// Выполняет запрос к API. Демо-маршруты публичной части — через mock,
+// авторизация, профиль и управление расписанием — через реальный бэкенд.
 async function request(path, options = {}) {
   const url = buildUrl(path, options.params);
   const config = {
@@ -71,12 +83,13 @@ async function request(path, options = {}) {
     config.headers['Authorization'] = 'Bearer ' + token;
   }
 
-  // Демонстрационные данные — соответствуют формату docs/api-contract.md
-  if (MOCK_MODE) {
+  // Публичные демо-маршруты ученика — через mock.
+  if (isMockedPath(url)) {
     return mockRequest(url, config);
   }
 
-  const response = await fetch(url, config);
+  // Авторизованные запросы — на реальный бэкенд.
+  const response = await fetch(API_BASE_URL + url, config);
 
   if (!response.ok) {
     let errorBody;
@@ -300,6 +313,64 @@ export const api = {
   // Запрос 7. Получить профиль преподавателя
   getTeacherProfile() {
     return request('/api/teacher/me');
+  },
+
+  // Запрос 8. Получить недельные правила расписания
+  getScheduleRules() {
+    return request('/api/teacher/schedule/rules');
+  },
+
+  // Запрос 9. Сохранить недельные правила расписания (полная замена)
+  saveScheduleRules(rules) {
+    return request('/api/teacher/schedule/rules', {
+      method: 'POST',
+      body: JSON.stringify({ rules }),
+    });
+  },
+
+  // Запрос 11. Сгенерировать слоты на период
+  generateSlots(dateFrom, dateTo) {
+    return request('/api/teacher/slots/generate', {
+      method: 'POST',
+      body: JSON.stringify({ date_from: dateFrom, date_to: dateTo }),
+    });
+  },
+
+  // Запрос 8. Получить слоты преподавателя на период
+  getTeacherSlots(dateFrom, dateTo) {
+    return request(`/api/teacher/slots`, {
+      params: { date_from: dateFrom, date_to: dateTo },
+    });
+  },
+
+  // Запрос 12. Заблокировать слот
+  blockSlot(slotId) {
+    return request(`/api/teacher/slots/${slotId}/block`, {
+      method: 'PATCH',
+    });
+  },
+
+  // Запрос 13. Получить записи преподавателя
+  getTeacherBookings(dateFrom, dateTo) {
+    return request(`/api/teacher/bookings`, {
+      params: { date_from: dateFrom, date_to: dateTo },
+    });
+  },
+
+  // Запрос 14. Отменить занятие преподавателем
+  cancelBookingByTeacher(bookingId, reason) {
+    return request(`/api/teacher/bookings/${bookingId}/cancel`, {
+      method: 'POST',
+      body: JSON.stringify({ reason }),
+    });
+  },
+
+  // Запрос 15. Изменить статус занятия
+  updateBookingStatus(bookingId, status) {
+    return request(`/api/teacher/bookings/${bookingId}/status`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status }),
+    });
   },
 
   // Выход из аккаунта

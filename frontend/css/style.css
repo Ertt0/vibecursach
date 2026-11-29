@@ -407,9 +407,707 @@ input {
   }
 
   .booking-form,
-  .confirmation,
-  .cancel-page {
+  .confirmation {
     max-width: 100%;
+  }
+}
+
+.schedule__title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 1.5rem;
+}
+
+.schedule__section {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.schedule__section-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 0.5rem;
+}
+
+.schedule__section-hint {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin-bottom: 1rem;
+}
+
+.schedule__form {
+  display: grid;
+  gap: 1rem;
+}
+
+.schedule__form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.schedule__form-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #374151;
+}
+
+.schedule__weekdays {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.schedule__weekday-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 0.5rem;
+}
+
+.schedule__weekday-group {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+}
+
+.schedule__weekday-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  color: #374151;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid transparent;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.schedule__weekday-item:hover {
+  background: #f3e8ff;
+  border-color: #7c3aed;
+}
+
+.schedule__save-btn {
+  background: #7c3aed;
+  color: #ffffff;
+  border: none;
+  border-radius: 0.6rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  font-size: 1rem;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.schedule__save-btn:hover:not(:disabled) {
+  background: #6d28d9;
+}
+
+.schedule__save-btn:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.schedule__generate-btn {
+  background: #7c3aed;
+  color: #ffffff;
+  border: none;
+  border-radius: 0.6rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  font-size: 1rem;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.schedule__generate-btn:hover:not(:disabled) {
+  background: #6d28d9;
+}
+
+.schedule__generate-btn:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.schedule__result {
+  background: #f3e8ff;
+  border: 1px solid #e9d5ff;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+.schedule__result-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #6d28d9;
+  margin-bottom: 0.5rem;
+}
+
+.schedule__result-message {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin-bottom: 1rem;
+}
+
+.schedule__result-btn {
+  background: #7c3aed;
+  color: #ffffff;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.schedule__result-btn:hover {
+  background: #6d28d9;
+}
+
+.schedule__slots-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.schedule__slot-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.schedule__slot-time {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.schedule__slot-status {
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.5rem;
+  display: inline-block;
+  max-width: fit-content;
+}
+
+.schedule__slot-status.status-open {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.schedule__slot-status.status-booked {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.schedule__slot-status.status-blocked {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.schedule__slot-block-btn {
+  background: #dc2626;
+  color: #ffffff;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+  align-self: flex-start;
+}
+
+.schedule__slot-block-btn:hover:not(:disabled) {
+  background: #b91c1c;
+}
+
+.schedule__slot-block-btn:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.schedule__empty {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: #6b7280;
+}
+
+/* ========================================
+   Кабинет преподавателя
+   ======================================== */
+.cabinet__welcome {
+  margin-bottom: 1.5rem;
+}
+
+.cabinet__welcome-title {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.cabinet__welcome-name {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+}
+
+.cabinet__card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.cabinet__card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.cabinet__card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+}
+
+.cabinet__card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cabinet__profile-field {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.cabinet__profile-label {
+  font-size: 0.875rem;
+  color: #6b7280;
+  min-width: 140px;
+}
+
+.cabinet__profile-value {
+  font-size: 0.95rem;
+  color: #111827;
+  font-weight: 500;
+}
+
+.cabinet__public-input-wrap {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.cabinet__public-input {
+  flex: 1;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.6rem;
+  font-size: 0.95rem;
+  background: #fafafa;
+}
+
+.cabinet__public-input:focus {
+  outline: none;
+  border-color: #7c3aed;
+}
+
+.cabinet__copy-btn {
+  background: #7c3aed;
+  color: #ffffff;
+  border: none;
+  border-radius: 0.6rem;
+  padding: 0.65rem 1rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+
+.cabinet__copy-btn:hover:not(:disabled) {
+  background: #6d28d9;
+}
+
+.cabinet__copy-btn:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.cabinet__public-hint {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+.cabinet__sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.cabinet__section-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+
+.cabinet__section-card:hover {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.06);
+  border-color: #7c3aed;
+}
+
+.cabinet__section-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cabinet__section-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+}
+
+.cabinet__section-desc {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+.cabinet__section-link {
+  margin-top: auto;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #7c3aed;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.cabinet__section-link:hover {
+  text-decoration: underline;
+}
+
+.cabinet__logout-btn {
+  background: #dc2626;
+  color: #ffffff;
+  border: none;
+  border-radius: 0.6rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  font-size: 1rem;
+  width: 100%;
+  max-width: 240px;
+  transition: background 0.15s;
+}
+
+.cabinet__logout-btn:hover {
+  background: #b91c1c;
+}
+
+/* ========================================
+   Страница входа
+   ======================================== */
+.login__page-wrapper {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.login__form {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 1rem;
+  padding: 2rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.login__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 0.5rem 0;
+}
+
+.login__subtitle {
+  font-size: 1rem;
+  color: #6b7280;
+  margin: 0 0 1.5rem 0;
+}
+
+.login__btn {
+  background: #7c3aed;
+  color: #ffffff;
+  border: none;
+  border-radius: 0.6rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  font-size: 1rem;
+  width: 100%;
+  margin-top: 0.5rem;
+  transition: background 0.15s;
+}
+
+.login__btn:hover:not(:disabled) {
+  background: #6d28d9;
+}
+
+.login__btn:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.login__form .form-group__input {
+  width: 100%;
+  max-width: 100%;
+  height: 45px;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  border: 1px solid #d1d5db;
+  background: #fafafa;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+}
+
+.login__form .form-group__input:focus {
+  outline: none;
+  border-color: #7c3aed;
+}
+
+.login__footer-links {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.login__footer-links a {
+  color: #7c3aed;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.login__footer-links a:hover {
+  text-decoration: underline;
+}
+
+/* ========================================
+   Страница занятий
+   ======================================== */
+.bookings__title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 1.5rem;
+}
+
+.bookings__list {
+  display: grid;
+  gap: 1rem;
+}
+
+.bookings__empty {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: #6b7280;
+}
+
+.bookings__card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  margin-bottom: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: box-shadow 0.15s;
+}
+
+.bookings__card:hover {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.06);
+}
+
+.bookings__card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bookings__card-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+}
+
+.bookings__card-email {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+.bookings__card-time {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #111827;
+  margin: 0;
+}
+
+.bookings__card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+}
+
+.bookings__card-status {
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.5rem;
+  display: inline-block;
+  max-width: fit-content;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.bookings__card-status.status-booked {
+  background: #f3e8ff;
+  color: #6d28d9;
+}
+
+.bookings__card-status.status-attended {
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.bookings__card-status.status-no_show {
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.bookings__card-status.status-cancelled {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.bookings__card-buttons {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.bookings__btn {
+  background: #7c3aed;
+  color: #ffffff;
+  border: none;
+  border-radius: 0.6rem;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.bookings__btn:hover:not(:disabled) {
+  background: #6d28d9;
+}
+
+.bookings__btn:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.bookings__btn-cancel {
+  background: #dc2626;
+}
+
+.bookings__btn-cancel:hover:not(:disabled) {
+  background: #b91c1c;
+}
+
+
+/* ========================================
+   Адаптация под мобильные устройства
+   ======================================== */
+@media (max-width: 640px) {
+  .login__page-wrapper {
+    padding: 1.5rem 1rem;
+  }
+
+  .login__form {
+    padding: 1.5rem;
+  }
+
+  .cabinet__sections {
+    grid-template-columns: 1fr;
+  }
+
+  .cabinet__public-input-wrap {
+    flex-direction: column;
+  }
+
+  .cabinet__copy-btn {
+    width: 100%;
+  }
+
+  .bookings__card {
+    padding: 1rem;
+  }
+
+  .bookings__card-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .bookings__card-buttons {
+    flex-direction: column;
+  }
+
+  .bookings__btn {
+    width: 100%;
+    text-align: center;
   }
 }
 
@@ -478,6 +1176,7 @@ input {
   color: #dc2626;
 }
 
+/* ========================================
    Основная область
    ======================================== */
 .main {

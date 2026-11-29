@@ -13,6 +13,7 @@ function initElements() {
     error: document.getElementById('cabinetError'),
     content: document.getElementById('cabinetContent'),
     name: document.getElementById('cabinetName'),
+    profileName: document.getElementById('cabinetProfileName'),
     email: document.getElementById('cabinetEmail'),
     publicLink: document.getElementById('cabinetPublicLink'),
     copyBtn: document.getElementById('cabinetCopyBtn'),
@@ -43,7 +44,9 @@ function initEventListeners() {
 }
 
 function renderProfile(profile) {
-  els.name.textContent = profile.first_name + ' ' + profile.last_name;
+  const fullName = profile.first_name + ' ' + profile.last_name;
+  els.name.textContent = fullName;
+  els.profileName.textContent = fullName;
   els.email.textContent = profile.email;
 
   const publicLink = window.location.origin + window.location.pathname + '#/teacher/' + profile.public_slug;
