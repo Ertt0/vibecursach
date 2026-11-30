@@ -1,0 +1,63 @@
+<section id="page-register" class="page page--active">
+  <div class="page-intro"><p class="section-index">Для преподавателя</p><h1>Место для<br />ваших занятий<span class="accent-dot">.</span></h1><p>Создайте профиль и поделитесь своей ссылкой для записи с учениками.</p></div>
+  <div id="registerLoader" class="loading" style="display:none;">
+    <div class="spinner"></div>
+    <div>Регистрация...</div>
+  </div>
+
+  <div id="registerError" style="display:none;"></div>
+
+  <form id="registerForm" class="booking-form">
+    <h2 class="booking-form__title">Регистрация преподавателя</h2>
+
+    <div class="form-group" id="regFirstNameGroup">
+      <label class="form-group__label" for="regFirstName">Имя</label>
+      <input type="text" id="regFirstName" name="first_name" placeholder="Введите имя" />
+      <div class="form-group__error" id="regFirstNameError">Поле обязательно</div>
+    </div>
+
+    <div class="form-group" id="regLastNameGroup">
+      <label class="form-group__label" for="regLastName">Фамилия</label>
+      <input type="text" id="regLastName" name="last_name" placeholder="Введите фамилию" />
+      <div class="form-group__error" id="regLastNameError">Поле обязательно</div>
+    </div>
+
+    <div class="form-group" id="regEmailGroup">
+      <label class="form-group__label" for="regEmail">Электронная почта</label>
+      <input type="email" id="regEmail" name="email" placeholder="email@example.com" />
+      <div class="form-group__error" id="regEmailError">Введите корректный email</div>
+    </div>
+
+    <div class="form-group" id="regPasswordGroup">
+      <label class="form-group__label" for="regPassword">Пароль</label>
+      <input type="password" id="regPassword" name="password" placeholder="Введите пароль" />
+      <div class="form-group__error" id="regPasswordError">Введите пароль</div>
+    </div>
+
+    <div class="form-group" id="regSlugGroup">
+      <label class="form-group__label" for="regPublicSlug">Публичная ссылка (slug)</label>
+      <input type="text" id="regPublicSlug" name="public_slug" placeholder="ivanov" />
+      <div class="form-group__error" id="regSlugError">Поле обязательно</div>
+    </div>
+
+    <div class="form-group" id="regTimezoneGroup">
+      <label class="form-group__label" for="regTimezone">Часовой пояс</label>
+      <input type="text" id="regTimezone" name="timezone" value="Europe/Moscow" />
+      <div class="form-group__error" id="regTimezoneError">Поле обязательно</div>
+    </div>
+
+    <button type="submit" id="registerSubmitBtn" class="booking-form__btn">Создать аккаунт</button>
+  </form>
+
+  <div class="form-links">
+    <p>Уже есть аккаунт? <a href="#/login" id="toLoginLink">Войти</a></p>
+  </div>
+
+  <div id="registerResult" style="display:none; margin-top: 1.5rem;">
+    <div class="confirmation">
+      <h2 class="confirmation__title" id="registerResultTitle">Регистрация завершена</h2>
+      <p class="confirmation__subtitle" id="registerResultMessage">Аккаунт создан. Теперь вы можете войти.</p>
+      <button type="button" id="registerResultClose" class="confirmation__btn">Закрыть</button>
+    </div>
+  </div>
+</section>

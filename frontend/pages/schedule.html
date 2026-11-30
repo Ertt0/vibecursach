@@ -1,0 +1,31 @@
+<section id="page-schedule" class="page page--active workspace-page">
+  <nav class="workspace-nav" aria-label="Кабинет">
+    <a href="#/cabinet">Профиль</a><a href="#/schedule" aria-current="page">Расписание</a><a href="#/bookings">Занятия</a><a href="#/statistics">Статистика</a>
+  </nav>
+  <header class="workspace-heading"><p class="section-index">01 / Рабочее время</p><h1>Расписание<span class="accent-dot">.</span></h1><p data-timezone>Загружаем часовой пояс…</p></header>
+  <div id="scheduleMessage" hidden></div>
+  <div id="scheduleLoader" class="loading" role="status">Загрузка расписания…</div>
+  <div id="scheduleContent" hidden>
+    <section class="workspace-section">
+      <div class="workspace-aside"><h2>Шаблон недели</h2><p>Добавьте один или несколько интервалов на каждый рабочий день. Сначала сохраните шаблон, затем создайте слоты.</p><p>Изменение шаблона не удаляет уже созданные слоты.</p></div>
+      <form id="scheduleRulesForm" class="workspace-panel">
+        <div id="scheduleRules"></div>
+        <div class="button-row"><button type="button" id="addRule" class="button button--secondary">+ Добавить интервал</button><button type="submit" class="button">Сохранить шаблон</button></div>
+        <p class="field-hint">Пустой шаблон означает, что новые слоты создаваться не будут.</p>
+      </form>
+    </section>
+    <section class="workspace-section">
+      <div class="workspace-aside"><h2>Время для записи</h2><p>Выберите период, чтобы посмотреть слоты или создать их по сохранённому шаблону.</p><p>Блокировка убирает свободный слот из публичного календаря. Обратное открытие пока недоступно.</p></div>
+      <div class="workspace-panel">
+        <form id="schedulePeriod" class="period-form">
+          <label>С даты<input type="date" name="date_from" required></label>
+          <label>По дату включительно<input type="date" name="date_to" required></label>
+          <button class="button button--secondary" type="submit">Показать</button>
+        </form>
+        <button type="button" id="generateSlots" class="button">Создать слоты за период</button>
+        <p id="schedulePeriodLabel" class="field-hint"></p>
+        <div id="scheduleSlots" class="record-list" aria-live="polite"></div>
+      </div>
+    </section>
+  </div>
+</section>

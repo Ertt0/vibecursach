@@ -1,0 +1,16 @@
+<section id="page-bookings" class="page page--active workspace-page">
+  <nav class="workspace-nav" aria-label="Кабинет"><a href="#/cabinet">Профиль</a><a href="#/schedule">Расписание</a><a href="#/bookings" aria-current="page">Занятия</a><a href="#/statistics">Статистика</a></nav>
+  <header class="workspace-heading"><p class="section-index">02 / Записи учеников</p><h1>Занятия<span class="accent-dot">.</span></h1><p data-timezone>Загружаем часовой пояс…</p></header>
+  <div id="bookingsMessage" hidden></div>
+  <div id="bookingsLoader" class="loading" role="status">Загрузка занятий…</div>
+  <div id="bookingsContent" hidden>
+    <section class="workspace-section">
+      <div class="workspace-aside"><h2>Ближайшие и прошедшие</h2><p>Выберите даты начала занятий. Отменённые записи остаются в истории.</p><p>Пока здесь можно просматривать записи. Отмена преподавателем и отметки посещения ещё недоступны.</p></div>
+      <div class="workspace-panel">
+        <form id="bookingsPeriod" class="period-form"><label>С даты<input type="date" name="date_from" required></label><label>По дату включительно<input type="date" name="date_to" required></label><button class="button button--secondary" type="submit">Показать</button></form>
+        <p id="bookingsPeriodLabel" class="field-hint"></p>
+        <div id="bookingsList" class="record-list" aria-live="polite"></div>
+      </div>
+    </section>
+  </div>
+</section>

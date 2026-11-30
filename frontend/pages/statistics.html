@@ -1,0 +1,20 @@
+<section id="page-statistics" class="page page--active workspace-page">
+  <nav class="workspace-nav" aria-label="Кабинет"><a href="#/cabinet">Профиль</a><a href="#/schedule">Расписание</a><a href="#/bookings">Занятия</a><a href="#/statistics" aria-current="page">Статистика</a></nav>
+  <header class="workspace-heading"><p class="section-index">03 / Обзор записей</p><h1>Статистика<span class="accent-dot">.</span></h1><p data-timezone>Загружаем часовой пояс…</p></header>
+  <div id="statisticsMessage" hidden></div>
+  <div id="statisticsLoader" class="loading" role="status">Загрузка обзора…</div>
+  <div id="statisticsContent" hidden>
+    <section class="workspace-section">
+      <div class="workspace-aside"><h2>Записи за период</h2><p>Считаем реальные записи по датам начала занятий. Одна запись — одно бронирование, включая отменённые.</p></div>
+      <div class="workspace-panel">
+        <form id="statisticsPeriod" class="period-form"><label>С даты<input type="date" name="date_from" required></label><label>По дату включительно<input type="date" name="date_to" required></label><button class="button button--secondary" type="submit">Показать</button></form>
+        <p id="statisticsPeriodLabel" class="field-hint"></p>
+        <div id="statisticsSummary" class="metrics" aria-live="polite"></div>
+      </div>
+    </section>
+    <section class="workspace-section">
+      <div class="workspace-aside"><h2>Посещаемость</h2></div>
+      <div class="workspace-panel"><p class="notice">Статистика посещаемости пока недоступна.</p><p class="field-hint">Для её расчёта нужны отметки «Посетил» и «Не пришёл» у завершённых занятий. В этой версии нельзя выставлять эти отметки, поэтому процент посещаемости не рассчитывается.</p><a class="text-link" href="#/bookings">Открыть список занятий ↗</a></div>
+    </section>
+  </div>
+</section>
