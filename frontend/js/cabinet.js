@@ -2,9 +2,9 @@
 // Логика главной страницы кабинета преподавателя
 // ========================================
 
-import { app } from './app.js?v=cabinet-2';
-import { api, isAuthenticated } from './api.js?v=cabinet-2';
-import { teacherUrl, copyText } from './cabinet-ui.js?v=cabinet-2';
+import { app } from './app.js?v=auth-3';
+import { api, isAuthenticated } from './api.js?v=auth-3';
+import { teacherUrl, copyText } from './cabinet-ui.js?v=auth-3';
 
 let els = {};
 

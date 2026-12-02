@@ -2,8 +2,8 @@
 // Логика страницы входа преподавателя
 // ========================================
 
-import { app } from './app.js?v=cabinet-2';
-import { api } from './api.js?v=cabinet-2';
+import { app } from './app.js?v=auth-3';
+import { api } from './api.js?v=auth-3';
 
 let els = {};
 
@@ -29,7 +29,7 @@ function initEventListeners() {
     app.hideError();
 
     const email = document.getElementById('loginEmail').value.trim();
-    const password = document.getElementById('loginPassword').value.trim();
+    const password = document.getElementById('loginPassword').value;
 
     let hasError = false;
     if (!email) { showFieldError(els.emailGroup, els.emailError, 'Введите электронную почту'); hasError = true; }
@@ -44,7 +44,9 @@ function initEventListeners() {
       app.hideError();
       window.location.hash = '/cabinet';
     } catch (err) {
-      if (err && err.code) {
+      if (err && err.status === 401) {
+        app.showError('Неверная почта или пароль. Проверьте данные и попробуйте ещё раз.');
+      } else if (err && err.code) {
         app.showError(err.message, err.code);
       } else {
         app.showError('Не удалось выполнить вход. Попробуйте ещё раз.', 'UNKNOWN_ERROR');

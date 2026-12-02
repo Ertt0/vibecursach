@@ -1,0 +1,37 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Microsoft Learn MCP: фактические вызовы</title><style>body{margin:0;padding:40px 48px;background:#f6f5f0;color:#24271f;font:19px Arial,sans-serif}h1{font-size:35px;margin:0 0 15px}h2{font-size:26px;margin:0 0 15px}h3{font-size:17px;margin:18px 0 8px}main{display:grid;grid-template-columns:1fr 1fr;gap:26px}section{border:1px solid #bbb;padding:24px;background:white;min-width:0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.45 Consolas,monospace}.response{height:390px;overflow:hidden}p{font-size:15px;line-height:1.45}header{margin-bottom:28px}.label{color:#98442d}a{color:#98442d}</style><header><p class="label">Tutor Booking / подтверждение учебного обращения / 02.12.2026</p><h1>Microsoft Learn MCP Server</h1><p>Сервер: https://learn.microsoft.com/api/mcp · Streamable HTTP · прямой MCP-клиент</p><p>Скриншот представления реальной записи запросов и ответов. Это не интерфейс старого чата.</p></header><main><section><h2>microsoft_docs_search</h2><h3>Фактические параметры</h3><pre>{
+  &quot;query&quot;: &quot;git add git commit staging area save and share code Git&quot;
+}</pre><h3>Выдержка из фактического ответа</h3><pre class="response">Save and share code with Git
+https://learn.microsoft.com/devops/develop/git/git-share-code#save-changes
+
+# Save and share code with Git
+## Save changes
+Git doesn&#x27;t automatically snapshot code as edits are made. Git must be told exactly which changes to add to the next snapshot. This is called *staging*. After staging your changes, create a *commit* to save the snapshot permanently.
+### Stage changes
+Git tracks file changes made in the repo as they happen. It separates these changes into three categories:
+1. *Unmodified files* haven&#x27;t been changed since the last commit.
+2. *Modified files* have changes since the last commit, but haven&#x27;t been staged for the next commit.
+3. *Staged files* have changes that will be added to the next commit.
+![file_status_lifecycle-2](https://learn.microsoft.com/devops/_img/file_status_lifecycle.2.png)
+When you create a commit, only the staged changes and unchanged files are used for the snapshot. Unstaged changes are kept on the filesystem, but the commit uses the unmodified file in its snapshot.
+#### Commit changes
+Save changes in Git by creating a commit. Each commit stores the full file contents of the repo in each commit, not just individual file changes. This behavior is different than other version control systems that store the file-level differences from the last version of the code. Full file histories let Git make better decisions when merging changes and it makes switching between branches of code lightning fast.
+Stage changes with `git add` to add changed files, `git rm` to remove files, and `git mv` to move files. Then, use `git commit` command to create the commit.
+Usually, developers want to stage all changed files in the repo:</pre><p>Полный ответ сохранён в JSON. Время: 2026-12-02T00:31:28.210165+00:00</p></section><section><h2>microsoft_docs_fetch</h2><h3>Фактические параметры</h3><pre>{
+  &quot;url&quot;: &quot;https://learn.microsoft.com/en-us/devops/develop/git/git-share-code&quot;
+}</pre><h3>Выдержка из фактического ответа</h3><pre class="response">## Save changes
+
+Git doesn&#x27;t automatically snapshot code as edits are made. Git must be told exactly which changes to add to the next snapshot. This is called *staging*. After staging your changes, create a *commit* to save the snapshot permanently.
+
+### Stage changes
+
+Git tracks file changes made in the repo as they happen. It separates these changes into three categories:
+
+- *Unmodified files* haven&#x27;t been changed since the last commit.
+- *Modified files* have changes since the last commit, but haven&#x27;t been staged for the next commit.
+- *Staged files* have changes that will be added to the next commit.
+
+![file_status_lifecycle-2](../../_img/file_status_lifecycle.2.png)
+
+When you create a commit, only the staged changes and unchanged files are used for the snapshot. Unstaged changes are kept on the filesystem, but the commit uses the unmodified file in its snapshot.
+
+#### Commit changes</pre><p>Полный ответ сохранён в JSON. Время: 2026-12-02T00:31:28.877209+00:00</p></section></main><p>Источник данных: <a href="requests-and-responses.json">requests-and-responses.json</a>. Чтение официальной документации помогает проверить порядок git add, git commit и git push.</p></html>

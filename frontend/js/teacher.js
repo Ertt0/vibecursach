@@ -3,9 +3,9 @@
 // Сценарии: С1 (просмотр слотов), С2 (запись), С3 (подтверждение)
 // ========================================
 
-import { app } from './app.js?v=cabinet-2';
-import { api } from './api.js?v=cabinet-2';
-import { teacherUrl, copyText } from './cabinet-ui.js?v=cabinet-2';
+import { app } from './app.js?v=auth-3';
+import { api } from './api.js?v=auth-3';
+import { teacherUrl, copyText } from './cabinet-ui.js?v=auth-3';
 
 // DOM элементы (инициализируются после загрузки HTML страницы)
 let els = {};

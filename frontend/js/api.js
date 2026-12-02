@@ -86,7 +86,7 @@ async function request(path, options = {}) {
     }
     const detail = errorBody.detail || {};
     throw new ApiError(
-      detail.code || 'UNKNOWN_ERROR',
+      detail.code || (response.status === 401 ? 'UNAUTHORIZED' : 'UNKNOWN_ERROR'),
       detail.message || (typeof detail === 'string' ? detail :
         response.status === 422 ? 'Проверьте формат и значения полей.' : `Ошибка ${response.status}`),
       response.status

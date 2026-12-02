@@ -1,8 +1,8 @@
 // Schedule and booking sections continue Tanya's work from origin/second_main (9c7b8bc).
 // The editor preserves every interval; calls below match the backend in this branch.
-import { app } from './app.js?v=cabinet-2';
-import { api } from './api.js?v=cabinet-2';
-import { element, loadProfile, setupPeriod, slotTime, showMessage, handleError } from './cabinet-ui.js?v=cabinet-2';
+import { app } from './app.js?v=auth-3';
+import { api } from './api.js?v=auth-3';
+import { element, loadProfile, setupPeriod, slotTime, showMessage, handleError } from './cabinet-ui.js?v=auth-3';
 
 const weekdays = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье'];
 

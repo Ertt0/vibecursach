@@ -1,0 +1,149 @@
+{
+  "date": "2026-12-02T00:33:23.202Z",
+  "base": "http://127.0.0.1:8017",
+  "database": "tutor_booking_test",
+  "fictional_data": true,
+  "mocks": false,
+  "checks": {
+    "registration": true,
+    "localized_login_error": true,
+    "login_with_untrimmed_password": true,
+    "generated_three_slots": true,
+    "idempotent_generation": true,
+    "empty_booking_rejected": true,
+    "booking": true,
+    "booked_slot_hidden": true,
+    "teacher_sees_booking": true,
+    "cancellation_without_teacher_session": true,
+    "same_slot_returned": true,
+    "cancelled_history_retained": true,
+    "blocking": true,
+    "blocked_slot_hidden": true,
+    "mobile_390_no_horizontal_overflow": true
+  },
+  "responses": [
+    {
+      "path": "/api/auth/register",
+      "status": 201
+    },
+    {
+      "path": "/api/auth/login",
+      "status": 401
+    },
+    {
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/api/teacher/me",
+      "status": 200
+    },
+    {
+      "path": "/api/teacher/me",
+      "status": 200
+    },
+    {
+      "path": "/api/teacher/schedule/rules",
+      "status": 200
+    },
+    {
+      "path": "/api/teacher/slots",
+      "status": 200
+    },
+    {
+      "path": "/api/teacher/schedule/rules",
+      "status": 200
+    },
+    {
+      "path": "/api/teacher/slots/generate",
+      "status": 200
+    },
+    {
+      "path": "/api/teacher/slots",
+      "status": 200
+    },
+    {
+      "path": "/api/teacher/slots/generate",
+      "status": 200
+    },
+    {
+      "path": "/api/teacher/slots",
+      "status": 200
+    },
+    {
+      "path": "/api/public/teachers/submission-81df68362dd1",
+      "status": 200
+    },
+    {
+      "path": "/api/public/teachers/submission-81df68362dd1/slots",
+      "status": 200
+    },
+    {
+      "path": "/api/public/bookings",
+      "status": 201
+    },
+    {
+      "path": "/api/public/teachers/submission-81df68362dd1",
+      "status": 200
+    },
+    {
+      "path": "/api/public/teachers/submission-81df68362dd1/slots",
+      "status": 200
+    },
+    {
+      "path": "/api/teacher/me",
+      "status": 200
+    },
+    {
+      "path": "/api/teacher/bookings",
+      "status": 200
+    },
+    {
+      "path": "/api/public/bookings/cancel",
+      "status": 200
+    },
+    {
+      "path": "/api/public/teachers/submission-81df68362dd1",
+      "status": 200
+    },
+    {
+      "path": "/api/public/teachers/submission-81df68362dd1/slots",
+      "status": 200
+    },
+    {
+      "path": "/api/teacher/bookings",
+      "status": 200
+    },
+    {
+      "path": "/api/teacher/me",
+      "status": 200
+    },
+    {
+      "path": "/api/teacher/schedule/rules",
+      "status": 200
+    },
+    {
+      "path": "/api/teacher/slots",
+      "status": 200
+    },
+    {
+      "path": "/api/teacher/slots/108/block",
+      "status": 200
+    },
+    {
+      "path": "/api/teacher/slots",
+      "status": 200
+    },
+    {
+      "path": "/api/public/teachers/submission-81df68362dd1",
+      "status": 200
+    },
+    {
+      "path": "/api/public/teachers/submission-81df68362dd1/slots",
+      "status": 200
+    }
+  ],
+  "page_errors": [],
+  "teacher_email": "submission-81df68362dd1@example.com",
+  "teacher_slug": "submission-81df68362dd1"
+}

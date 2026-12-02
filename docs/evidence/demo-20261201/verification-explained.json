@@ -1,0 +1,176 @@
+{
+  "recorded_on": "2026-12-01",
+  "branch": "design/editorial-booking",
+  "base_commit": "e88a84c",
+  "database": "tutor_booking_test",
+  "fictional_data": true,
+  "mock_mode": false,
+  "video_file": "tutor-booking-demo-explained.mp4",
+  "duration": "00:00:53.87",
+  "resolution": "1440x1000",
+  "new_full_ui_run": true,
+  "internal_cuts": 0,
+  "uniform_speed": 1,
+  "role_cards": [
+    {
+      "role": "Преподаватель",
+      "description": "Создаём аккаунт, расписание и свободное время для учеников",
+      "start": 0.145,
+      "end": 2.673
+    },
+    {
+      "role": "Ученик",
+      "description": "Открываем персональную ссылку и записываемся без аккаунта",
+      "start": 21.411,
+      "end": 25.055
+    },
+    {
+      "role": "Преподаватель",
+      "description": "Проверяем, что запись ученика появилась в кабинете",
+      "start": 31.62,
+      "end": 39.468
+    },
+    {
+      "role": "Ученик",
+      "description": "Открываем сохранённую личную ссылку и отменяем занятие",
+      "start": 40.854,
+      "end": 44.525
+    },
+    {
+      "role": "Преподаватель",
+      "description": "Проверяем историю: отменённая запись сохраняется",
+      "start": 46.992,
+      "end": 54.785
+    }
+  ],
+  "card_cursor": "hidden without changing coordinates",
+  "cursor_motion": "smooth direct movement to controls; no idle orbits",
+  "stationary_waits_compressed_continuously": [
+    {
+      "start": 4.287400000000002,
+      "end": 4.664000000000002,
+      "factor": 0.6813595326606485
+    },
+    {
+      "start": 7.237300000000003,
+      "end": 8.197200000000002,
+      "factor": 0.8749869778101884
+    },
+    {
+      "start": 10.1537,
+      "end": 10.513700000000004,
+      "factor": 0.6666666666666694
+    },
+    {
+      "start": 11.6036,
+      "end": 12.296900000000003,
+      "factor": 0.8269147555170928
+    },
+    {
+      "start": 17.136700000000005,
+      "end": 17.4633,
+      "factor": 0.6325780771585988
+    },
+    {
+      "start": 25.3363,
+      "end": 25.5463,
+      "factor": 0.4285714285714213
+    },
+    {
+      "start": 27.969400000000004,
+      "end": 28.462799999999998,
+      "factor": 0.7567896230239128
+    },
+    {
+      "start": 55.50130000000001,
+      "end": 55.811400000000006,
+      "factor": 0.6130280554659768
+    }
+  ],
+  "target_visible_cursor_pause_ms": 420,
+  "whole_frame_freezes_over_0_7_seconds_outside_role_cards": [],
+  "full_decode_passed": true,
+  "checks": {
+    "visibleCursor": true,
+    "clipStartSeconds": 0.141,
+    "registration": 201,
+    "login": 200,
+    "profileLink": true,
+    "savedRules": 200,
+    "generation": 200,
+    "createdSlots": 3,
+    "pupilAnonymous": true,
+    "publicSlotsBefore": 3,
+    "booking": 201,
+    "publicSlotsAfterBooking": 2,
+    "bookedSlotHidden": true,
+    "secondLogin": 200,
+    "teacherBooked": true,
+    "cancellation": 200,
+    "cancellationAnonymous": true,
+    "publicSlotsAfterCancellation": 3,
+    "sameSlotReturned": true,
+    "cancelledHistory": true,
+    "success": true,
+    "pointerDocumentNeverReset": true,
+    "clipEndSeconds": 57.122,
+    "maxPointerStepPx": 50.37759770089093,
+    "maxStationaryMs": 2733.3,
+    "maxVisibleStationaryMs": 1199.9000000000005,
+    "noIdleCursorAnimation": true,
+    "roleCards": 5,
+    "pointerFrames": 3415
+  },
+  "stages": [
+    {
+      "seconds": 0.4,
+      "label": "ПРЕПОДАВАТЕЛЬ · 1. Регистрация аккаунта"
+    },
+    {
+      "seconds": 8.6,
+      "label": "ПРЕПОДАВАТЕЛЬ · 2. Вход и персональная ссылка"
+    },
+    {
+      "seconds": 14.7,
+      "label": "ПРЕПОДАВАТЕЛЬ · 3. Недельный шаблон: пн, 10:00–13:00"
+    },
+    {
+      "seconds": 17.8,
+      "label": "ПРЕПОДАВАТЕЛЬ · 4. Создание трёх будущих слотов"
+    },
+    {
+      "seconds": 24.2,
+      "label": "УЧЕНИК · 5. Персональная ссылка, вход не требуется"
+    },
+    {
+      "seconds": 25.9,
+      "label": "УЧЕНИК · 6. Запись на занятие в 10:00"
+    },
+    {
+      "seconds": 30.2,
+      "label": "УЧЕНИК · 7. Занятое время исчезло из календаря"
+    },
+    {
+      "seconds": 31.9,
+      "label": "ПРЕПОДАВАТЕЛЬ · 8. Запись ученика появилась в кабинете"
+    },
+    {
+      "seconds": 43.7,
+      "label": "УЧЕНИК · 9. Отмена по личной ссылке без входа"
+    },
+    {
+      "seconds": 46.1,
+      "label": "УЧЕНИК · 10. Отменённый слот снова доступен"
+    },
+    {
+      "seconds": 47.2,
+      "label": "ПРЕПОДАВАТЕЛЬ · 11. Отменённая запись остаётся в истории"
+    },
+    {
+      "seconds": 56.2,
+      "label": "MVP TUTOR BOOKING · Запись → кабинет → отмена → слот свободен"
+    }
+  ],
+  "preexisting_files_changed": [],
+  "sha256": "722e3136566ac4e22825d6d0144c7d90e694b4421f04008ad5255a54ea3a0d24"
+}

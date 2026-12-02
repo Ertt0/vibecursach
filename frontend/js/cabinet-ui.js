@@ -1,4 +1,4 @@
-import { api, isAuthenticated } from './api.js?v=cabinet-2';
+import { api, isAuthenticated } from './api.js?v=auth-3';
 
 export function teacherUrl(slug) {
   return `${location.origin}${location.pathname}#/teacher/${encodeURIComponent(slug)}`;

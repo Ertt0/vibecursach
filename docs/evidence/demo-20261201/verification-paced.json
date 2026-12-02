@@ -1,0 +1,306 @@
+{
+  "video_file": "tutor-booking-demo-paced.mp4",
+  "duration": "00:00:51.00",
+  "resolution": "1440x1000",
+  "editing_only": true,
+  "source_verification": "verification-explained.json",
+  "source_checks": {
+    "visibleCursor": true,
+    "clipStartSeconds": 0.141,
+    "registration": 201,
+    "login": 200,
+    "profileLink": true,
+    "savedRules": 200,
+    "generation": 200,
+    "createdSlots": 3,
+    "pupilAnonymous": true,
+    "publicSlotsBefore": 3,
+    "booking": 201,
+    "publicSlotsAfterBooking": 2,
+    "bookedSlotHidden": true,
+    "secondLogin": 200,
+    "teacherBooked": true,
+    "cancellation": 200,
+    "cancellationAnonymous": true,
+    "publicSlotsAfterCancellation": 3,
+    "sameSlotReturned": true,
+    "cancelledHistory": true,
+    "success": true,
+    "pointerDocumentNeverReset": true,
+    "clipEndSeconds": 57.122,
+    "maxPointerStepPx": 50.37759770089093,
+    "maxStationaryMs": 2733.3,
+    "maxVisibleStationaryMs": 1199.9000000000005,
+    "noIdleCursorAnimation": true,
+    "roleCards": 5,
+    "pointerFrames": 3415
+  },
+  "role_card_middle_duration_multiplier": 0.8,
+  "cursor_travel_duration_multiplier": 1.1,
+  "role_cards": [
+    {
+      "role": "Преподаватель",
+      "description": "Создаём аккаунт, расписание и свободное время для учеников",
+      "start": 0.145,
+      "end": 2.673,
+      "edited_start": -0.216,
+      "edited_end": 1.8896000000000002
+    },
+    {
+      "role": "Ученик",
+      "description": "Открываем персональную ссылку и записываемся без аккаунта",
+      "start": 21.411,
+      "end": 25.055,
+      "edited_start": 19.640810000000002,
+      "edited_end": 22.63601
+    },
+    {
+      "role": "Преподаватель",
+      "description": "Проверяем, что запись ученика появилась в кабинете",
+      "start": 31.62,
+      "end": 39.468,
+      "edited_start": 29.10793000000001,
+      "edited_end": 35.46633000000001
+    },
+    {
+      "role": "Ученик",
+      "description": "Открываем сохранённую личную ссылку и отменяем занятие",
+      "start": 40.854,
+      "end": 44.525,
+      "edited_start": 36.93499000000001,
+      "edited_end": 39.95179000000002
+    },
+    {
+      "role": "Преподаватель",
+      "description": "Проверяем историю: отменённая запись сохраняется",
+      "start": 46.992,
+      "end": 54.785,
+      "edited_start": 42.54281000000002,
+      "edited_end": 48.857970000000016
+    }
+  ],
+  "movement_intervals": [
+    {
+      "start": 2.4192000000000013,
+      "end": 2.999000000000002,
+      "factor": 0.1
+    },
+    {
+      "start": 3.1691000000000016,
+      "end": 3.565700000000002,
+      "factor": 0.1
+    },
+    {
+      "start": 3.7857000000000016,
+      "end": 4.182400000000001,
+      "factor": 0.1
+    },
+    {
+      "start": 4.769000000000003,
+      "end": 5.149000000000002,
+      "factor": 0.1
+    },
+    {
+      "start": 5.252300000000003,
+      "end": 5.632400000000001,
+      "factor": 0.1
+    },
+    {
+      "start": 5.9856000000000025,
+      "end": 6.448800000000002,
+      "factor": 0.1
+    },
+    {
+      "start": 6.669000000000002,
+      "end": 7.1323000000000025,
+      "factor": 0.1
+    },
+    {
+      "start": 8.302200000000001,
+      "end": 8.765400000000001,
+      "factor": 0.1
+    },
+    {
+      "start": 8.8354,
+      "end": 9.348900000000002,
+      "factor": 0.1
+    },
+    {
+      "start": 9.602100000000002,
+      "end": 10.048700000000002,
+      "factor": 0.1
+    },
+    {
+      "start": 10.618700000000002,
+      "end": 10.998600000000001,
+      "factor": 0.1
+    },
+    {
+      "start": 11.118700000000002,
+      "end": 11.498600000000001,
+      "factor": 0.1
+    },
+    {
+      "start": 12.401900000000001,
+      "end": 12.848600000000003,
+      "factor": 0.1
+    },
+    {
+      "start": 13.135200000000001,
+      "end": 13.548500000000002,
+      "factor": 0.1
+    },
+    {
+      "start": 13.618500000000001,
+      "end": 14.081800000000001,
+      "factor": 0.1
+    },
+    {
+      "start": 14.4184,
+      "end": 14.831800000000001,
+      "factor": 0.1
+    },
+    {
+      "start": 15.0184,
+      "end": 15.465100000000001,
+      "factor": 0.1
+    },
+    {
+      "start": 15.535,
+      "end": 15.948400000000003,
+      "factor": 0.1
+    },
+    {
+      "start": 16.0518,
+      "end": 16.465200000000003,
+      "factor": 0.1
+    },
+    {
+      "start": 16.5685,
+      "end": 17.031700000000004,
+      "factor": 0.1
+    },
+    {
+      "start": 17.5683,
+      "end": 17.9983,
+      "factor": 0.1
+    },
+    {
+      "start": 18.0851,
+      "end": 18.464900000000004,
+      "factor": 0.1
+    },
+    {
+      "start": 18.5849,
+      "end": 19.031700000000004,
+      "factor": 0.1
+    },
+    {
+      "start": 19.134900000000002,
+      "end": 19.614900000000002,
+      "factor": 0.1
+    },
+    {
+      "start": 19.8182,
+      "end": 20.248200000000004,
+      "factor": 0.1
+    },
+    {
+      "start": 20.3515,
+      "end": 20.7648,
+      "factor": 0.1
+    },
+    {
+      "start": 24.7847,
+      "end": 25.2313,
+      "factor": 0.1
+    },
+    {
+      "start": 25.6513,
+      "end": 26.047800000000002,
+      "factor": 0.1
+    },
+    {
+      "start": 26.2345,
+      "end": 26.6813,
+      "factor": 0.1
+    },
+    {
+      "start": 26.8845,
+      "end": 27.2645,
+      "factor": 0.1
+    },
+    {
+      "start": 27.4845,
+      "end": 27.864400000000003,
+      "factor": 0.1
+    },
+    {
+      "start": 28.5678,
+      "end": 28.9478,
+      "factor": 0.1
+    },
+    {
+      "start": 29.117700000000003,
+      "end": 29.547700000000003,
+      "factor": 0.1
+    },
+    {
+      "start": 29.934400000000004,
+      "end": 30.364400000000003,
+      "factor": 0.1
+    },
+    {
+      "start": 30.551000000000002,
+      "end": 30.964400000000005,
+      "factor": 0.1
+    },
+    {
+      "start": 39.11730000000001,
+      "end": 39.480500000000006,
+      "factor": 0.1
+    },
+    {
+      "start": 39.6171,
+      "end": 40.08050000000001,
+      "factor": 0.1
+    },
+    {
+      "start": 44.517,
+      "end": 44.913700000000006,
+      "factor": 0.1
+    },
+    {
+      "start": 45.16680000000001,
+      "end": 45.58030000000001,
+      "factor": 0.1
+    },
+    {
+      "start": 45.9002,
+      "end": 46.330200000000005,
+      "factor": 0.1
+    },
+    {
+      "start": 54.4164,
+      "end": 54.779700000000005,
+      "factor": 0.1
+    },
+    {
+      "start": 54.9331,
+      "end": 55.39630000000001,
+      "factor": 0.1
+    },
+    {
+      "start": 55.9164,
+      "end": 56.3796,
+      "factor": 0.1
+    }
+  ],
+  "internal_cuts": 0,
+  "short_pauses_preserved": true,
+  "idle_cursor_animation": false,
+  "full_decode_passed": true,
+  "unexpected_freezes_over_0_7_seconds": [],
+  "preexisting_files_changed": [],
+  "sha256": "ac4dcd3550b4e50ca4360f064ca7b98188900633779851a3dd6282d9554c94d6"
+}

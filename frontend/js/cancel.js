@@ -4,8 +4,8 @@
 // Интерфейс отмены работает только с токеном из ссылки, без выдуманных сведений о записи.
 // ========================================
 
-import { app } from './app.js?v=cabinet-2';
-import { api } from './api.js?v=cabinet-2';
+import { app } from './app.js?v=auth-3';
+import { api } from './api.js?v=auth-3';
 
 // DOM элементы (инициализируются после загрузки HTML страницы)
 let els = {};

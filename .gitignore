@@ -11,3 +11,14 @@ htmlcov/
 .DS_Store
 Thumbs.db
 *.db
+
+# Local handoff copies and editorial notes are not submission artifacts.
+docs/tanya-report-materials-20261201.zip
+docs/report-20261202/Замечания_и_ответы_Tutor_Booking.docx
+docs/report-20261202/Итоговый_отчет_Tutor_Booking_актуализированный.docx
+~$*.docx
+~WRL*.tmp
+docs/report-20261202/Повторная_сверка_и_ответы_Tutor_Booking.docx
+docs/evidence/demo-20261201/verification*.json
+!docs/evidence/demo-20261201/verification-explained.json
+!docs/evidence/demo-20261201/verification-paced.json

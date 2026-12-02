@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-02T00:38:45.740903+00:00",
+  "database": "tutor_booking_test",
+  "clean_venv": true,
+  "python": "3.14.0",
+  "commands": [
+    {
+      "command": "python -m pip check",
+      "exit_code": 0,
+      "seconds": 1.598,
+      "output": "No broken requirements found.\n"
+    },
+    {
+      "command": "python -m alembic upgrade head",
+      "exit_code": 0,
+      "seconds": 2.148,
+      "output": ""
+    },
+    {
+      "command": "python -m alembic current",
+      "exit_code": 0,
+      "seconds": 1.464,
+      "output": "0004 (head)\n"
+    },
+    {
+      "command": "python -m pytest -q -o cache_dir=C:/Users/Полинка/AppData/Local/Temp/vscode-agent-codex-sandbox-GGIZKT/submission/pytest-cache",
+      "exit_code": 0,
+      "seconds": 23.841,
+      "output": ".................................                                        [100%]\n============================== warnings summary ===============================\n..\\..\\..\\..\\..\\AppData\\Local\\Temp\\vscode-agent-codex-sandbox-GGIZKT\\submission\\fresh-venv\\Lib\\site-packages\\fastapi\\testclient.py:1\n  C:\\Users\\Полинка\\AppData\\Local\\Temp\\vscode-agent-codex-sandbox-GGIZKT\\submission\\fresh-venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n33 passed, 1 warning in 22.55s\n"
+    }
+  ],
+  "passed": true
+}

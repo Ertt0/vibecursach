@@ -1,6 +1,6 @@
-import { app } from './app.js?v=cabinet-2';
-import { api } from './api.js?v=cabinet-2';
-import { element, loadProfile, setupPeriod, slotTime, statusLabels, showMessage, handleError } from './cabinet-ui.js?v=cabinet-2';
+import { app } from './app.js?v=auth-3';
+import { api } from './api.js?v=auth-3';
+import { element, loadProfile, setupPeriod, slotTime, statusLabels, showMessage, handleError } from './cabinet-ui.js?v=auth-3';
 
 app.pages.bookings = {
   async render() {

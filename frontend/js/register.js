@@ -2,8 +2,8 @@
 // Логика страницы регистрации преподавателя
 // ========================================
 
-import { app } from './app.js?v=cabinet-2';
-import { api } from './api.js?v=cabinet-2';
+import { app } from './app.js?v=auth-3';
+import { api } from './api.js?v=auth-3';
 
 let els = {};
 
@@ -45,7 +45,7 @@ function initEventListeners() {
       first_name: document.getElementById('regFirstName').value.trim(),
       last_name: document.getElementById('regLastName').value.trim(),
       email: document.getElementById('regEmail').value.trim(),
-      password: document.getElementById('regPassword').value.trim(),
+      password: document.getElementById('regPassword').value,
       public_slug: document.getElementById('regPublicSlug').value.trim(),
       timezone: document.getElementById('regTimezone').value.trim(),
     };

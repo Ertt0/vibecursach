@@ -2,7 +2,7 @@
 // Инициализация приложения и роутер
 // ========================================
 
-import { api, isAuthenticated } from './api.js?v=cabinet-2';
+import { api, isAuthenticated } from './api.js?v=auth-3';
 
 const appEl = document.getElementById('app');
 const navLogin = document.getElementById('navLogin');
@@ -24,7 +24,7 @@ const state = {
 // Загрузить HTML страницы и вставить в основную область
 async function loadPageHTML(pageName, revision) {
   try {
-    const response = await fetch('./pages/' + pageName + '.html');
+    const response = await fetch('./pages/' + pageName + '.html?v=auth-3');
     if (!response.ok) throw new Error('Страница не найдена');
     const html = await response.text();
     if (revision !== navigation) return false;
@@ -234,14 +234,14 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // Подключаем страницы после того, как объект app уже создан и экспортирован.
   // Это разрывает циклическую зависимость: app.js → teacher.js → app.js.
-  await import('./teacher.js?v=cabinet-2');
-  await import('./cancel.js?v=cabinet-2');
-  await import('./login.js?v=cabinet-2');
-  await import('./register.js?v=cabinet-2');
-  await import('./cabinet.js?v=cabinet-2');
-  await import('./schedule.js?v=cabinet-2');
-  await import('./bookings.js?v=cabinet-2');
-  await import('./statistics.js?v=cabinet-2');
+  await import('./teacher.js?v=auth-3');
+  await import('./cancel.js?v=auth-3');
+  await import('./login.js?v=auth-3');
+  await import('./register.js?v=auth-3');
+  await import('./cabinet.js?v=auth-3');
+  await import('./schedule.js?v=auth-3');
+  await import('./bookings.js?v=auth-3');
+  await import('./statistics.js?v=auth-3');
 
   initRouter();
 });
