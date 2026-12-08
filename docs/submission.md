@@ -10,10 +10,11 @@
 | Итоговый отчёт DOCX | [Отчёт для сдачи](report-20261202/Tutor_Booking_итоговый_отчет.docx) |
 | Основная презентация, 6 слайдов | [presentation.html](presentation.html) — один автономный HTML-файл со встроенным видео на слайде 3, плавными переходами и полноэкранным режимом; скачать и открыть браузером |
 | Статичная копия для просмотра на GitHub | [presentation.pdf](presentation.pdf) — для воспроизведения видео используйте HTML |
+| Выступление на 5 минут | [Текст с таймингом по слайдам](defense-script.md) |
 | Видео основного сценария | [51-секундная демонстрация](evidence/demo-20261201/tutor-booking-demo-paced.mp4) |
 | Скиллы команды | [аналитик](../.agents/skills/tutor-booking-analyst/SKILL.md), [разработчик](../.agents/skills/tutor-booking-developer/SKILL.md), [QA](../.agents/skills/tutor-booking-qa/SKILL.md) |
 | Роли агентов и передача задачи | [Пример работы QA и разработчика](agent-roles.md) |
-| Сторонний MCP | [описание фактического обращения](mcp-evidence.md), [иллюстрация](evidence/mcp-20261202/mcp-call.png), [запросы и ответы](evidence/mcp-20261202/requests-and-responses.json) |
+| Сторонний MCP | [описание фактических обращений](mcp-evidence.md), [оригинальный скриншот](<evidence/mcp-20261202/image(3).png>), [запросы и ответы](evidence/mcp-20261202/requests-and-responses.json) |
 | Финальные проверки | [QA сборки к сдаче](submission-qa-20261202.md) |
 
 ## Участницы
