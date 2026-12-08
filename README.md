@@ -3,21 +3,20 @@
 Сервис записи к преподавателю: ученик выбирает свободное время без аккаунта, преподаватель
 управляет расписанием и видит записи. Отмена учеником — по личной ссылке с экрана подтверждения.
 
-Основная ветка: **main**, версия комплекта: **coursework-2026-12-02-v3**. Это локальный MVP на FastAPI,
+Основная ветка для сдачи: **main**. Это локальный MVP на FastAPI,
 PostgreSQL и обычных HTML/CSS/JavaScript. Node.js, npm и отдельный frontend-сервер не нужны.
 
 
 ## Материалы для сдачи
 
-**[Карта комплекта](docs/submission.md)** · **[Итоговый отчёт](<docs/report-20261202/Итоговый_отчет_Tutor_Booking_исправленный_1_2 (2).docx>)**.
+**[Карта комплекта](docs/submission.md)** · **[Итоговый отчёт](docs/report-20261202/Tutor_Booking_итоговый_отчет.docx)**.
 В репозитории находятся исходники, итоговый Word-отчёт,
 [презентация на 6 слайдов](docs/presentation.html), [видео демонстрации](docs/evidence/demo-20261201/tutor-booking-demo-paced.mp4),
-собственные скиллы, подтверждение стороннего MCP и [финальный QA](docs/submission-qa-20261202.md).
+собственные скиллы, подтверждение стороннего MCP и [проверка сборки](docs/submission-qa-20261202.md).
 Чтобы открыть презентацию, скачайте HTML-файл и откройте его браузером. Видео демонстрации, шрифт и подтверждение MCP встроены в файл и доступны офлайн. Стрелки переключают слайды с плавным переходом, кнопка справа внизу включает полный экран. Исходники и презентация работают без npm.
 
 Для повторения проверки установите закреплённые версии из `backend/requirements-lock.txt`.
 Автоматический backend-прогон настроен в GitHub Actions на отдельной PostgreSQL.
-Исторические документы описывают состояние на указанную в них дату; актуальный состав задают эта страница и карта комплекта.
 
 ## Первый запуск на Windows (PowerShell)
 
@@ -187,15 +186,9 @@ Set-Location backend
 | Frontend-разработчик | Татьяна | Cline, Nemotron 3.5 Super VL (`cline-free/nemotron-3.5-super`) |
 
 - **Полина** — FastAPI, PostgreSQL, API записи и отмены, проверки backend.
-- **Таня** — frontend и интеграционные сценарии, работа в `origin/second_main` (`9c7b8bc`).
-  Её страницы и сценарии продолжены в текущем дизайне; весь состав ветки second_main не сливался.
-- [API-контракт](docs/api-contract.md), [дизайн](DESIGN.md),
-  [отчёт первого визуального этапа](docs/design-editorial-report.md).
-- [QA календаря](docs/qa-report-cancellation-calendar.md),
-  [исправление календаря](docs/developer-report-cancellation-calendar.md),
-  [кабинет и его проверки](docs/cabinet-completion-report.md).
-- [Инструкции проекта](AGENTS.md), [демонстрация работы со скиллами](docs/demo-agent-skills.md).
-  Доступный frontend-design из OpenDesign хранится в .agents/skills вместе с лицензией.
+- **Татьяна** — frontend и интеграционные сценарии.
+- [API-контракт](docs/api-contract.md), [проверяемые сценарии](docs/scenarios.md), [дизайн](DESIGN.md).
+- [Роли агентов и пример передачи дефекта](docs/agent-roles.md) · [собственные скиллы](.agents/skills/).
 
 ### Подтверждённый сторонний MCP
 
@@ -206,4 +199,4 @@ Set-Location backend
 ![Microsoft Learn MCP: параметры и результаты](docs/evidence/mcp-20261202/mcp-call.png)
 
 [Описание и параметры вызовов](docs/mcp-evidence.md) ·
-[Полная запись запросов и ответов](docs/evidence/mcp-20261202/requests-and-responses.json).
+[Запись запросов и ответов](docs/evidence/mcp-20261202/requests-and-responses.json).

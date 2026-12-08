@@ -1,7 +1,7 @@
 name: Backend checks
 on:
   push:
-    branches: [main, design/editorial-booking]
+    branches: [main]
   pull_request:
     branches: [main]
 permissions:
